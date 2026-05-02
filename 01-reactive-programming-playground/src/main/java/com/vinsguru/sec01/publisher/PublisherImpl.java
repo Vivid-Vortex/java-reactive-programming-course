@@ -4,11 +4,14 @@ import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 
 public class PublisherImpl implements Publisher<String> {
-
+    SubscriptionImpl subscription = null;
     @Override
     public void subscribe(Subscriber<? super String> subscriber) {
-        var subscription = new SubscriptionImpl(subscriber);
+        subscription = new SubscriptionImpl(subscriber);
         subscriber.onSubscribe(subscription);
     }
 
+    public SubscriptionImpl getSubscription() {
+        return subscription;
+    }
 }

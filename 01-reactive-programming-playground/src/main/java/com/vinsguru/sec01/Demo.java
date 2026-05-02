@@ -16,7 +16,7 @@ public class Demo {
 
     public static void main(String[] args) throws InterruptedException {
 
-        demo4();
+        demo2();
 
     }
 
@@ -28,8 +28,12 @@ public class Demo {
 
     private static void demo2() throws InterruptedException {
         var publisher = new PublisherImpl();
+        System.out.println("Subscripting is empty: "+publisher);
+
         var subscriber = new SubscriberImpl();
         publisher.subscribe(subscriber);
+        System.out.println("Got the subscription: "+publisher.getSubscription());
+
         subscriber.getSubscription().request(3);
         Thread.sleep(Duration.ofSeconds(2));
         subscriber.getSubscription().request(3);
